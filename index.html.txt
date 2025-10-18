@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trang giới thiệu - Mẫu nhanh</title>
+  <meta name="description" content="Mẫu trang web một trang - responsive, đơn giản, dễ sửa" />
+  <style>
+    /* ====== Thông số chung ====== */
+    :root{
+      --accent: #1d4ed8; /* xanh dương */
+      --muted: #6b7280;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --radius: 12px;
+      --max-w: 1000px;
+      --gap: 20px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing: border-box}
+    body{margin:0;background:var(--bg);color:#0f172a;line-height:1.5}
+    .container{max-width:var(--max-w);margin:36px auto;padding:0 20px}
+
+    /* ====== Header / Nav ====== */
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px;background:linear-gradient(90deg,rgba(29,78,216,0.06),transparent);border-radius:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;background:var(--card);display:inline-grid;place-items:center;border-radius:10px;box-shadow:0 6px 18px rgba(2,6,23,0.06);font-weight:700;color:var(--accent)}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    nav a.cta{background:var(--accent);color:white;padding:8px 14px;border-radius:10px;margin-left:18px}
+
+    /* ====== Hero ====== */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:28px}
+    .hero .card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+    h1{margin:0 0 10px;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+    .features{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+    .feature{background:#f1f5f9;padding:10px 12px;border-radius:10px;font-weight:600}
+
+    /* ====== Cards grid ====== */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:26px}
+    .grid .card{padding:18px}
+    .small{font-size:14px;color:var(--muted)}
+
+    /* ====== Contact ====== */
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6edf3;font-size:14px}
+    button{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:0;font-weight:700}
+
+    /* ====== Footer ====== */
+    footer{margin-top:30px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* ====== Responsive ====== */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      nav a{display:none}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <div style="font-weight:700">Tên công ty</div>
+          <div style="font-size:13px;color:var(--muted)">Slogan ngắn gọn</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">Giới thiệu</a>
+        <a href="#services">Dịch vụ</a>
+        <a href="#contact" class="cta">Liên hệ</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Website mẫu — Thiết kế nhanh, dễ chỉnh</h1>
+        <p class="lead">Đây là mẫu trang web một trang (single page). Thay văn bản, màu sắc, hình ảnh để phù hợp nhu cầu của bạn.</p>
+        <div class="features">
+          <div class="feature">Responsive</div>
+          <div class="feature">Form liên hệ</div>
+          <div class="feature">Tối giản</div>
+        </div>
+
+        <div class="grid">
+          <div class="card">
+            <h3>Giới thiệu</h3>
+            <p class="small">Một đoạn giới thiệu ngắn về công ty hoặc dự án. Viết súc tích, nêu được giá trị chính.</p>
+          </div>
+          <div class="card">
+            <h3>Dịch vụ</h3>
+            <p class="small">Liệt kê dịch vụ chính, định vị khách hàng mục tiêu và lợi ích.</p>
+          </div>
+          <div class="card">
+            <h3>Ưu điểm</h3>
+            <p class="small">Uy tín, chất lượng, giao hàng đúng hạn, hỗ trợ 24/7.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Nhận tư vấn miễn phí</h3>
+        <p class="small">Để lại thông tin, chúng tôi sẽ phản hồi trong vòng 24 giờ.</p>
+        <form id="contactForm">
+          <input id="name" placeholder="Họ tên" required />
+          <input id="email" type="email" placeholder="Email" required />
+          <textarea id="message" rows="4" placeholder="Nội dung" required></textarea>
+          <button type="submit">Gửi liên hệ</button>
+        </form>
+        <div id="thanks" style="display:none;margin-top:12px;color:green;font-weight:700">Cảm ơn bạn! Chúng tôi đã nhận được thông tin.</div>
+      </aside>
+    </section>
+
+    <section id="services" style="margin-top:28px">
+      <div class="card">
+        <h2>Dịch vụ của chúng tôi</h2>
+        <p class="small">Mô tả chi tiết hơn về các gói dịch vụ, giá trị và cách thức hoạt động.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:18px">
+      <div class="card">
+        <h2>Liên hệ</h2>
+        <p class="small">Địa chỉ: Số X, Đường Y, Thành phố Z — Hotline: 0123 456 789</p>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Tên công ty — All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // JS nhỏ để xử lý form (local-only). Bạn có thể thay bằng gọi API / gửi email.
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      // Lấy dữ liệu
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // Kiểm tra cơ bản
+      if(!name || !email || !message){
+        alert('Vui lòng điền đầy đủ thông tin.');
+        return;
+      }
+
+      // Ở đây chúng ta chỉ hiển thị thông báo — thay bằng fetch() để gửi lên server
+      document.getElementById('contactForm').style.display = 'none';
+      document.getElementById('thanks').style.display = 'block';
+
+      // Reset sau 4s để người dùng có thể gửi lại (mô phỏng)
+      setTimeout(()=>{
+        document.getElementById('contactForm').reset();
+        document.getElementById('contactForm').style.display = '';
+        document.getElementById('thanks').style.display = 'none';
+      },4000);
+    });
+
+    // Tự động điền năm hiện tại
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
